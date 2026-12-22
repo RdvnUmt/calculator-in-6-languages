@@ -1,0 +1,8 @@
+lex.yy.c
+y.tab.*
+*.o
+*.ali
+lex-yacc/calculator
+ada/calculator
+rust/calculator
+*.exe

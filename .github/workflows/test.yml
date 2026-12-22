@@ -1,0 +1,20 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  calculators:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq flex bison gnat swi-prolog-nox guile-3.0 >/dev/null
+      - name: Build
+        run: |
+          (cd lex-yacc && lex calculator.l && yacc -d calculator.y && gcc lex.yy.c y.tab.c -o calculator -lm)
+          (cd ada && gnatmake -q calculator.adb)
+          (cd rust && rustc -A warnings calculator.rs)
+      - name: Run
+        env: { LANG: C.UTF-8, LC_ALL: C.UTF-8 }
+        run: bash test.sh
