@@ -20,7 +20,9 @@
      
      ((and (> (string-length clean-expr) 1)
            (char=? (string-ref clean-expr 0) #\()
-           (char=? (string-ref clean-expr (- (string-length clean-expr) 1)) #\)))
+           (char=? (string-ref clean-expr (- (string-length clean-expr) 1)) #\))
+           ;; Parantez dışında işlem varsa bölünmesin: (1+2)*(3+4)
+           (not (find-lowest-precedence-op clean-expr)))
       (parse-expression (substring clean-expr 1 (- (string-length clean-expr) 1))))
      
      (else

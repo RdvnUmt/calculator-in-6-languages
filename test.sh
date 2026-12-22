@@ -12,6 +12,8 @@ run() { # ad, komut, sonuç öneki
   check "$1" "$2" "(1 + 2) * 4" "$3 12"
   check "$1" "$2" "2 + 3 * 4" "$3 14"
   check "$1" "$2" "10 - 2 - 3" "$3 5"
+  check "$1" "$2" "(1 + 2) * (3 + 4)" "$3 21"
+  check "$1" "$2" "100 / 10 / 5" "$3 2"
   check "$1" "$2" "8 / 0" "ıfıra"
 }
 check lex-yacc lex-yacc/calculator "3.5 + 2.5" ": 6"

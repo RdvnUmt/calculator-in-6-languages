@@ -17,10 +17,6 @@ sub parse_expression {
         return (int($expr), $ERR_NONE, "");
     }
     
-    if ($expr =~ /^\((.+)\)$/) {
-        return parse_expression($1);
-    }
-    
     my $depth = 0;
     my $lowest_precedence = 999;
     my $lowest_op_pos = -1;
@@ -55,6 +51,11 @@ sub parse_expression {
     
     if ($depth != 0) {
         return (0, $ERR_INVALID_EXPR, "Parantezler eşleşmiyor");
+    }
+    
+    # Parantez dışında işlem yoksa dıştaki parantezi aç: (1+2)*(3+4) bölünmesin
+    if ($lowest_op_pos < 0 && $expr =~ /^\((.+)\)$/) {
+        return parse_expression($1);
     }
     
     if ($lowest_op_pos >= 0) {

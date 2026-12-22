@@ -36,10 +36,6 @@ impl Calculator {
             return Err(CalculatorError::InvalidExpression(format!("Geçersiz sayı: {}", expression)));
         }
         
-        if expression.starts_with('(') && expression.ends_with(')') {
-            return self.parse_expression(&expression[1..expression.len()-1]);
-        }
-        
         let mut operator_pos = None;
         let mut parenthesis_level = 0;
         
@@ -51,8 +47,8 @@ impl Calculator {
                     if parenthesis_level == 0 && i > 0 {
                         let prev = expression.chars().nth(i-1).unwrap();
                         if prev.is_digit(10) || prev == ')' {
+                            // Son işlem en üstte kalır: 10-2-3 = (10-2)-3
                             operator_pos = Some(i);
-                            break;
                         }
                     }
                 },
@@ -70,12 +66,16 @@ impl Calculator {
                     '*' | '/' => {
                         if parenthesis_level == 0 {
                             operator_pos = Some(i);
-                            break;
                         }
                     },
                     _ => {}
                 }
             }
+        }
+        
+        // Parantez dışında işlem yoksa dıştaki parantezi aç
+        if operator_pos.is_none() && expression.starts_with('(') && expression.ends_with(')') {
+            return self.parse_expression(&expression[1..expression.len()-1]);
         }
         
         if let Some(pos) = operator_pos {

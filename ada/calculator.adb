@@ -118,12 +118,6 @@ procedure Calculator is
          end;
       end if;
       
-      if No_Spaces_Expr'Length >= 2 and then 
-         No_Spaces_Expr(No_Spaces_Expr'First) = '(' and then 
-         No_Spaces_Expr(No_Spaces_Expr'Last) = ')' then
-         return Parse_Expression(No_Spaces_Expr(No_Spaces_Expr'First+1..No_Spaces_Expr'Last-1));
-      end if;
-      
       declare
          Op_Pos : constant Integer := Find_Lowest_Precedence_Op(No_Spaces_Expr);
          Left_Result, Right_Result : Result_Type;
@@ -131,6 +125,13 @@ procedure Calculator is
          if Op_Pos <= 0 then
             if Result.Error /= None then
                return Result;
+            end if;
+            
+            --  Parantez dışında işlem yoksa dıştaki parantezi aç
+            if No_Spaces_Expr'Length >= 2 and then 
+               No_Spaces_Expr(No_Spaces_Expr'First) = '(' and then 
+               No_Spaces_Expr(No_Spaces_Expr'Last) = ')' then
+               return Parse_Expression(No_Spaces_Expr(No_Spaces_Expr'First+1..No_Spaces_Expr'Last-1));
             end if;
             
             begin

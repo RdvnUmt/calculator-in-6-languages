@@ -68,27 +68,26 @@ is_operator(C) :- member(C, ['+', '-', '*', '/']).
 
 parse_expr(Tokens, Result, Rest) :-
     parse_term(Tokens, Term, Rest1),
-    (
-        Rest1 = [Op|Rest2],
-        is_addop(Op),
-        parse_expr(Rest2, Term2, Rest), !,
-        apply_op(Op, Term, Term2, Result)
-    ;
-        Result = Term,
-        Rest = Rest1
-    ).
+    expr_rest(Rest1, Term, Result, Rest).
+
+% Soldan sağa hesaplar: 10-2-3 = (10-2)-3
+expr_rest([Op|Rest1], Acc, Result, Rest) :-
+    is_addop(Op),
+    parse_term(Rest1, Term, Rest2), !,
+    apply_op(Op, Acc, Term, Acc1),
+    expr_rest(Rest2, Acc1, Result, Rest).
+expr_rest(Rest, Result, Result, Rest).
 
 parse_term(Tokens, Result, Rest) :-
     parse_factor(Tokens, Factor, Rest1),
-    (
-        Rest1 = [Op|Rest2],
-        is_mulop(Op),
-        parse_term(Rest2, Term, Rest), !,
-        apply_op(Op, Factor, Term, Result)
-    ;
-        Result = Factor,
-        Rest = Rest1
-    ).
+    term_rest(Rest1, Factor, Result, Rest).
+
+term_rest([Op|Rest1], Acc, Result, Rest) :-
+    is_mulop(Op),
+    parse_factor(Rest1, Factor, Rest2), !,
+    apply_op(Op, Acc, Factor, Acc1),
+    term_rest(Rest2, Acc1, Result, Rest).
+term_rest(Rest, Result, Result, Rest).
 
 parse_factor(Tokens, Result, Rest) :-
     (
