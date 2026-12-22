@@ -1,42 +1,39 @@
-Bu proje, Lex ve Yacc kullanarak basit bir hesap makinesi uygulamasıdır. Temel aritmetik işlemleri (+, -, *, /) ve parantezleri destekler. Ayrıca ondalıklı sayıları ve üs alma işlemini de içerir.
+# Altı dilde hesap makinesi
 
-Standart operatör önceliği uygulandı (^, sonra *, /, sonra +, -).
+[![test](https://github.com/RdvnUmt/calculator-in-6-languages/actions/workflows/test.yml/badge.svg)](https://github.com/RdvnUmt/calculator-in-6-languages/actions/workflows/test.yml)
 
-1. Lex Dosyası Hazırlama:
-   - Sayılar operatörler ve parantezler için pattern tanımlandı
-   - Parser için token üretimi ayarlandı
+Aynı hesap makinesini altı farklı dilde yazdım. Amaç, bir ifadeyi ayrıştırıp hesaplamanın her dilde nasıl göründüğünü karşılaştırmaktı. BİL 395 dersi için yapıldı (2025).
 
-2. Yacc Dosyası Hazırlama:
-   - Aritmetik ifadeler için gramer kuralları tanımlandı
-   - İfadeleri değerlendirmek kurallar eklendi
-   - Operatör öncelik kuralları eklendi
-   - Sıfıra bölme hatası için kontrol eklendi
+| Dil | Yöntem | Sayılar | Çalıştırma |
+|---|---|---|---|
+| [C, Lex/Yacc](lex-yacc) | Dilbilgisi kuralları ve öncelik tanımları | Ondalıklı, üs alma var | aşağıda |
+| [Ada](ada) | En düşük öncelikli işlemden bölerek özyineleme | Tam sayı | `gnatmake calculator.adb && ./calculator` |
+| [Perl](perl) | Aynı yöntem | Tam sayı | `perl calculator.pl` |
+| [Prolog](prolog) | Listeler üzerinde mantıksal kurallar | Tam sayı | `swipl calculator.pl` |
+| [Rust](rust) | Aynı yöntem, hata için `Result` ve `enum` | Ondalıklı | `rustc calculator.rs && ./calculator` |
+| [Scheme](scheme) | Aynı yöntem, işlevsel döngü | Tam sayı | `guile -s calculator.scm` |
 
-Test Cases:
-3 + 5
-5 - 2
-7 - 9
-10 * 4
-(1 + 2) * 4
-10 / (2 + 3)
-(7-9)*4
-(3 + 5) * (2 - 1) / 4
-8 / 0
+Hepsi toplama, çıkarma, çarpma, bölme ve parantezi destekler, işlem önceliğine uyar ve sıfıra bölmede hata verir. Tam sayılı sürümlerde bölmenin kesirli kısmı atılır.
 
-3.5 + 2.5
-1.5 * 2.5
-2^3
-2**3
-2.5^2
+Lex/Yacc sürümü:
 
-Nasıl derlenir ve çalıştırılır?
+```bash
+cd lex-yacc
+lex calculator.l
+yacc -d calculator.y
+gcc lex.yy.c y.tab.c -o calculator -lm
+./calculator
+```
 
-lex calculator.l        # lex.yy.c dosyasını üretir
-yacc -d calculator.y    # Yacc dosyasını işleyerek y.tab.c ve y.tab.h dosyalarını üretir
-gcc lex.yy.c y.tab.c -o calculator -lm #  C kodlarını derleyip çalıştırılabilir dosya oluşturur. Buradaki lm önemlidir ve pow() fonksiyonunun çalışmasını sağlar.
-./calculator            # Programı çalıştır
+## Örnek
 
+```
+-> (1 + 2) * (3 + 4)
+= 21
+-> 8 / 0
+Hata: Sıfıra bölme hatası
+```
 
-Rıdvan Umut Ünal 
-221101008
+## Test
 
+`test.sh` aynı işlemleri derlenmiş altı sürüme verip sonuçları denetler. Her değişiklikte GitHub Actions'ta çalışır.
