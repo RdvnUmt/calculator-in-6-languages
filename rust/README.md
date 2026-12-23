@@ -1,32 +1,14 @@
-# Basit Hesap Makinesi (Rust)
+# Calculator in Rust
 
-Bu proje, temel matematik işlemlerini yapabilen basit bir hesap makinesi uygulamasıdır.
+Supports addition, subtraction, multiplication, division and parentheses, and reports invalid expressions and division by zero.
 
-- Desteklenen işlemler:
-- Toplama
-- Çıkarma
-- Çarpma
-- Bölme
-- Parantezli işlemler
-- Hata kontrolü
+You need Rust, from [rustup.rs](https://rustup.rs).
 
-## Gereksinimler
+To run it:
 
-- Rust programlama dili (1.0 veya üzeri)
-- Cargo (Rust'ın paket yöneticisi)
+```bash
+rustc calculator.rs
+./calculator
+```
 
-## Kurulum ve Çalıştırma
-
-1. Rust'ı yükleyin:
-   - Windows için: https://rustup.rs adresinden rustup-init.exe'yi indirin ve çalıştırın
-
-   - Linux/Mac için: Terminal'de şu komutu çalıştırın:
-     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-2. Programı derleyin:
-   rustc calculator.rs
-   
-3. Programı çalıştırın:
-   - Windows için: calculator.exe
-   - Linux/Mac için: ./calculator
-
+Type `exit` to quit.

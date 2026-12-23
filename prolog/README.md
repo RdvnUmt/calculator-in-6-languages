@@ -1,33 +1,17 @@
-# Prolog Hesap Makinesi
+# Calculator in Prolog
 
-Bu proje, temel matematik işlemlerini yapabilen basit bir hesap makinesi uygulamasıdır.
+Supports addition, subtraction, multiplication, division and parentheses, and reports invalid expressions and division by zero.
 
-- Desteklenen işlemler:
-- Toplama
-- Çıkarma
-- Çarpma
-- Bölme
-- Parantezli işlemler
-- Hata kontrolü
+You need SWI-Prolog 8.0 or later. On Ubuntu:
 
-### Gereksinimler
-
-- SWI-Prolog (8.0 veya üzeri)
-
-## Kurulum ve Çalıştırma
-
-#### Windows
-1. [SWI-Prolog indirme sayfasından](https://www.swi-prolog.org/download/stable) Windows kurulum dosyasını indirin
-
-#### Linux (Ubuntu)
+```bash
 sudo apt-get install swi-prolog
+```
 
-#### macOS
-brew install swi-prolog
+To run it:
 
-2. SWI-Prolog ile hesap makinesini çalıştırın
+```bash
+swipl calculator.pl
+```
 
-   swipl calculator.pl
-
-3. SWI-Prolog konsolundan çıkmak için `halt.` yazın
-   ?- halt.
+Type `exit` to leave the calculator, then `halt.` to close SWI-Prolog.

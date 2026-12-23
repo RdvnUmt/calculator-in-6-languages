@@ -1,26 +1,17 @@
-# Basit Hesap Makinesi (Perl)
+# Calculator in Perl
 
-Bu proje, temel matematik işlemlerini yapabilen basit bir hesap makinesi uygulamasıdır.
+Supports addition, subtraction, multiplication, division and parentheses, and reports invalid expressions and division by zero.
 
-- Desteklenen işlemler:
-- Toplama
-- Çıkarma
-- Çarpma
-- Bölme
-- Parantezli işlemler
-- Hata kontrolü
+You need Perl 5.10 or later. On Ubuntu:
 
+```bash
+sudo apt-get install perl
+```
 
-## Gereksinimler
+To run it:
 
-- Perl (5.10 veya üzeri)
+```bash
+perl calculator.pl
+```
 
-## Kurulum ve Çalıştırma
-
-1. Perl'i yükleyin:
-   - Windows için: [Strawberry Perl](http://strawberryperl.com/) veya [ActivePerl](https://www.activestate.com/products/perl/)
-   - Linux için:
-     sudo apt-get install perl
-
-2. Programı çalıştırın:
-   perl calculator.pl
+Type `exit` to quit.

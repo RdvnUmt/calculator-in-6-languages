@@ -1,25 +1,17 @@
-# Basit Hesap Makinesi (Scheme)
+# Calculator in Scheme
 
-Bu proje, temel matematik işlemlerini yapabilen basit bir hesap makinesi uygulamasıdır.
+Supports addition, subtraction, multiplication, division and parentheses, and reports invalid expressions and division by zero.
 
-- Desteklenen işlemler:
-- Toplama
-- Çıkarma
-- Çarpma
-- Bölme
-- Parantezli işlemler
-- Hata kontrolü
+You need Guile 3.0. On Ubuntu:
 
-## Gereksinimler
+```bash
+sudo apt-get install guile-3.0
+```
 
-- Bir Scheme yorumlayıcısı (Örn: Guile)
+To run it:
 
-## Kurulum ve Çalıştırma
+```bash
+guile -s calculator.scm
+```
 
-1. Bir Scheme yorumlayıcısı yükleyin:
-   - Guile (Linux/Unix):
-     sudo apt-get install guile-3.0   
-
-2. Programı çalıştırın:
-   guile -s calculator.scm
-   
+Type `exit` to quit.

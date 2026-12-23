@@ -1,21 +1,21 @@
-# Altı dilde hesap makinesi
+# One calculator in six languages
 
 [![test](https://github.com/RdvnUmt/calculator-in-6-languages/actions/workflows/test.yml/badge.svg)](https://github.com/RdvnUmt/calculator-in-6-languages/actions/workflows/test.yml)
 
-Aynı hesap makinesini altı farklı dilde yazdım. Amaç, bir ifadeyi ayrıştırıp hesaplamanın her dilde nasıl göründüğünü karşılaştırmaktı. BİL 395 dersi için yapıldı (2025).
+I wrote the same calculator in six languages to compare what parsing and evaluating an expression looks like in each one. Made for the BİL 395 course (2025).
 
-| Dil | Yöntem | Sayılar | Çalıştırma |
+| Language | Approach | Numbers | How to run |
 |---|---|---|---|
-| [C, Lex/Yacc](lex-yacc) | Dilbilgisi kuralları ve öncelik tanımları | Ondalıklı, üs alma var | aşağıda |
-| [Ada](ada) | En düşük öncelikli işlemden bölerek özyineleme | Tam sayı | `gnatmake calculator.adb && ./calculator` |
-| [Perl](perl) | Aynı yöntem | Tam sayı | `perl calculator.pl` |
-| [Prolog](prolog) | Listeler üzerinde mantıksal kurallar | Tam sayı | `swipl calculator.pl` |
-| [Rust](rust) | Aynı yöntem, hata için `Result` ve `enum` | Ondalıklı | `rustc calculator.rs && ./calculator` |
-| [Scheme](scheme) | Aynı yöntem, işlevsel döngü | Tam sayı | `guile -s calculator.scm` |
+| [C with Lex/Yacc](lex-yacc) | Grammar rules and precedence declarations | Decimals, supports powers | see below |
+| [Ada](ada) | Recursion, splitting at the lowest-precedence operator | Integers | `gnatmake calculator.adb && ./calculator` |
+| [Perl](perl) | Same approach | Integers | `perl calculator.pl` |
+| [Prolog](prolog) | Logic rules over lists | Integers | `swipl calculator.pl` |
+| [Rust](rust) | Same approach, with `Result` and an `enum` for errors | Decimals | `rustc calculator.rs && ./calculator` |
+| [Scheme](scheme) | Same approach, with a functional loop | Integers | `guile -s calculator.scm` |
 
-Hepsi toplama, çıkarma, çarpma, bölme ve parantezi destekler, işlem önceliğine uyar ve sıfıra bölmede hata verir. Tam sayılı sürümlerde bölmenin kesirli kısmı atılır.
+All of them support addition, subtraction, multiplication, division and parentheses, follow operator precedence, and report an error on division by zero. The integer versions drop the fractional part when dividing. Program messages are in Turkish.
 
-Lex/Yacc sürümü:
+To build the Lex/Yacc version:
 
 ```bash
 cd lex-yacc
@@ -25,7 +25,7 @@ gcc lex.yy.c y.tab.c -o calculator -lm
 ./calculator
 ```
 
-## Örnek
+## Example
 
 ```
 -> (1 + 2) * (3 + 4)
@@ -34,6 +34,8 @@ gcc lex.yy.c y.tab.c -o calculator -lm
 Hata: Sıfıra bölme hatası
 ```
 
-## Test
+The last line means "Error: division by zero".
 
-`test.sh` aynı işlemleri derlenmiş altı sürüme verip sonuçları denetler. Her değişiklikte GitHub Actions'ta çalışır.
+## Tests
+
+`test.sh` runs the same expressions through all six built versions and checks the results. It runs on GitHub Actions after every change.

@@ -1,29 +1,18 @@
-# Basit Hesap Makinesi (Ada)
+# Calculator in Ada
 
-Bu proje, temel matematik işlemlerini yapabilen basit bir hesap makinesi uygulamasıdır.
+Supports addition, subtraction, multiplication, division and parentheses, and reports invalid expressions and division by zero.
 
-- Desteklenen işlemler  
-- Toplama
-- Çıkarma
-- Çarpma 
-- Bölme 
-- Parantezli işlemler desteği
-- Hata kontrolü
+You need GNAT. On Ubuntu:
 
-## Kurulum ve Çalıştırma
+```bash
+sudo apt-get install gnat
+```
 
-1. GNAT Ada derleyicisini yükleyin:
-   - Windows için: [GNAT Community Edition](https://www.adacore.com/download)
-   - Linux için:
-     sudo apt-get install gnat
+To run it:
 
+```bash
+gnatmake calculator.adb
+./calculator
+```
 
-2. Programı derleyin:
-   gnatmake calculator.adb
-
-
-3. Programı çalıştırın:
-   - Windows için: calculator.exe
-   - Linux/Mac için: ./calculator
-
-Programdan çıkmak için exit yazın.
+Type `exit` to quit.
